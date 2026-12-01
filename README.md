@@ -12,16 +12,10 @@ The complete static website is in `site/`. All asset paths are relative, so it w
 
 No local data directories, credentials, or model checkpoints are required.
 
-## Optional carrot visit counter
+## Background analytics
 
-The counter is disabled until configured. No analytics requests are made and no fake visitor number is shown in that state.
+GoatCounter tracks visits on the production hostname configured in `site/analytics-config.js`. No visitor badge or count is displayed, and the website does not request the public counter endpoint. Local previews and file:// opens are excluded.
 
-1. Create a GoatCounter site for this project.
-2. Enable “Allow adding visitor counts on your website” in its settings.
-3. Set `site` to its public HTTPS URL and `allowedHosts` to the final website hostname in `site/analytics-config.js`.
-4. Commit and push. The carrot badge displays the total count supplied by the service.
+Only the public site URL is stored in the frontend; do not add API tokens or other secrets.
 
-This is a provider-defined visit count, not a click-through rate. The public count may be cached for up to four hours. Do not put an API token in the frontend. Preview and file:// opens are excluded unless explicitly allowed.
-
-Documentation: https://www.goatcounter.com/help/visitor-counter
-GitHub Pages workflow: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+Documentation: https://www.goatcounter.com/help/start
